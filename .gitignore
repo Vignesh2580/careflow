@@ -1,0 +1,11 @@
+# Local browser-demo data and uploads
+.careflow-data/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Operating-system files
+.DS_Store
+Thumbs.db
