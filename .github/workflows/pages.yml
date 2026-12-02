@@ -30,6 +30,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html styles.css app.js _site/
+          sed -i "s|styles.css|styles.css?v=${GITHUB_SHA}|; s|app.js|app.js?v=${GITHUB_SHA}|" _site/index.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
