@@ -172,8 +172,10 @@ body{font-size:15px;line-height:1.55}
 .sidebar-note{font-size:11px}
 .claim-heading{padding:7px 2px 22px;gap:24px}
 .title-line h1{font-size:28px}
+#claimTitle{white-space:nowrap}
 .claim-heading p{font-size:13px}
 .heading-buttons{gap:8px;flex-wrap:wrap}
+.claim-heading>.heading-buttons{flex-wrap:nowrap}
 .status-pill{font-size:11px;padding:6px 11px}
 .button{min-height:40px;padding:0 14px;font-size:13px}
 .workspace-grid{grid-template-columns:minmax(0,1fr) minmax(280px,320px);gap:20px}
@@ -236,6 +238,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   .app-shell{padding:12px}
   .claim-heading{display:block}
   .heading-buttons{margin-top:14px}
+  .claim-heading>.heading-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+  .claim-heading>.heading-buttons .button{white-space:nowrap}
   .side-column{display:flex}
   .card{padding:17px}
   .detail-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 11px}
