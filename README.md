@@ -11,7 +11,7 @@ A static, single-user browser demo. GitHub Pages can host it as a website: visit
 ## Gemini AI
 
 1. Get your own key from [Google AI Studio](https://aistudio.google.com/apikey).
-2. In CareFlow, select **Set Gemini key** and paste it into Settings.
+2. In CareFlow, select **Set Gemini key**, enter the key and model, then choose **Verify & save**. CareFlow checks model access with Google before marking the key ready; this check does not send claim files.
 3. Upload the claim packet's PDFs/JPGs/PNGs and select **Analyze packet**. Confirm that you are authorized to send those files to Google.
 
 The key is held in browser memory for that tab only; it is not saved in project files or local storage. The selected documents and limited claim context are sent directly from your browser to Google's Gemini API. Google API usage may incur charges. On a public GitHub Pages site, each visitor must provide their own key. Never put a Gemini key in the repository or website source. If analysis cannot connect, check the key, model, quota, internet access, and browser network/CORS errors.

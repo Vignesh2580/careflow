@@ -551,6 +551,50 @@ function bytesToBase64(bytes) {
   return btoa(binary);
 }
 
+function formatGeminiError(statusCode, apiError, key) {
+  const reason = apiError?.status ? ` ${apiError.status}` : "";
+  const message = String(apiError?.message || "");
+  const detail = key && message.includes(key)
+    ? message.split(key).join("[redacted]")
+    : message;
+  const suffix = detail ? `: ${detail}` : "";
+  if (statusCode === 401 || statusCode === 403) {
+    return `Gemini denied API access (HTTP ${statusCode}${reason})${suffix} Check that the key is active, from Google AI Studio, and allowed to use the Gemini API.`;
+  }
+  if (statusCode === 404) {
+    return `Gemini model not found (HTTP ${statusCode}${reason})${suffix} Check the model name in Settings.`;
+  }
+  if (statusCode === 429) {
+    return `Gemini rate limit or quota reached (HTTP ${statusCode}${reason})${suffix} Check the project's quota and billing settings.`;
+  }
+  return detail
+    ? `Gemini returned ${statusCode}${reason}: ${detail}`
+    : `Gemini request failed (HTTP ${statusCode}${reason}). Check the model, API access, and quota.`;
+}
+
+async function requireGeminiSuccess(response, key = geminiKey) {
+  if (response.ok) return;
+  let apiError;
+  try {
+    apiError = (await response.json()).error;
+  } catch {
+    apiError = null;
+  }
+  throw new Error(formatGeminiError(response.status, apiError, key));
+}
+
+async function verifyGeminiAccess(key, model) {
+  let response;
+  try {
+    response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}`, {
+      headers: { "x-goog-api-key": key }
+    });
+  } catch {
+    throw new Error("Could not reach Gemini to verify access. Check your internet connection and try again.");
+  }
+  await requireGeminiSuccess(response, key);
+}
+
 function requestAnalysis() {
   if (!activeClaim || !documents.length) {
     showToast("Upload at least one claim document first.");
@@ -615,17 +659,7 @@ function requestAnalysis() {
     } catch {
       throw new Error("Could not reach Gemini. Check internet access, the API key, and browser support for the Gemini API.");
     }
-    if (!response.ok) {
-      let detail = "";
-      try {
-        const body = await response.json();
-        detail = body.error?.message || "";
-      } catch {
-        detail = "";
-      }
-      if (response.status === 401 || response.status === 403) throw new Error("Gemini rejected the API key. Check that the key is valid and Gemini API access is enabled.");
-      throw new Error(detail ? `Gemini returned ${response.status}: ${detail}` : `Gemini request failed (${response.status}). Check the model and API quota.`);
-    }
+    await requireGeminiSuccess(response);
     let body;
     try {
       body = await response.json();
@@ -662,17 +696,18 @@ function openSettings() {
     <input class="modal-input" id="apiKeyInput" type="password" autocomplete="off" placeholder="Paste your own API key" value="${escapeHtml(geminiKey)}">
     <label class="field-label" for="modelInput">Gemini model</label>
     <input class="modal-input" id="modelInput" value="${escapeHtml(geminiModel)}" autocomplete="off">
-    <p class="modal-note">Get a key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>. A valid API key may incur usage charges under Google's terms.</p>
-  `, "Save for this tab", () => {
+    <p class="modal-note">Choose Verify &amp; save to check access to this model. This sends only the key to Google to request model information; it does not send claim files. Get a key from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>. API usage may incur charges under Google's terms.</p>
+  `, "Verify & save", async () => {
     const key = $("#apiKeyInput").value.trim();
     const model = $("#modelInput").value.trim();
     if (!key) throw new Error("Enter a Gemini API key, or clear the field and cancel.");
     if (!/^[\w.-]+$/.test(model)) throw new Error("Enter a valid Gemini model name.");
+    await verifyGeminiAccess(key, model);
     geminiKey = key;
     geminiModel = model;
     $("#keyStatus").textContent = "Gemini ready in this tab";
     $("#keyDot").classList.add("ready");
-    showToast("Key held in memory for this tab only.");
+    showToast("Gemini access verified. Key held in memory for this tab only.");
   });
 }
 
