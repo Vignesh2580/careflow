@@ -21,7 +21,7 @@
 
   <div class="privacy-banner">
     <strong>Personal demo — not for real patient data.</strong>
-    <span>Claims and files stay in this browser profile. Gemini analysis sends the selected file to Google using your key; enter the key per session. There are no shared accounts or encrypted cloud storage.</span>
+    <span>Claims and files stay in this browser profile. Gemini packet analysis sends selected documents to Google using your key; enter the key per session. There are no shared accounts or encrypted cloud storage.</span>
   </div>
 
   <main class="app-shell">
@@ -51,6 +51,7 @@
           </div>
           <div class="heading-buttons">
             <button class="button button-outline" id="patientUpdateBtn" type="button">Patient update</button>
+            <button class="button button-outline" id="policyBtn" type="button">Policy & LOS</button>
             <button class="button button-outline" id="auditDownloadBtn" type="button">Export audit</button>
           </div>
         </section>
@@ -71,8 +72,11 @@
 
             <section class="card documents-card">
               <div class="card-heading">
-                <div><span class="eyebrow">ORIGINAL FILES</span><h2>Documents <span class="count-pill" id="docCount">0</span></h2></div>
-                <button class="button button-primary" id="uploadBtn" type="button">↑ Upload files</button>
+                <div><span class="eyebrow">CLAIM PACKET</span><h2>Documents <span class="count-pill" id="docCount">0</span></h2></div>
+                <div class="heading-buttons">
+                  <button class="button button-outline" id="analyzePacketBtn" type="button">Analyze packet</button>
+                  <button class="button button-primary" id="uploadBtn" type="button">↑ Upload files</button>
+                </div>
               </div>
               <input id="fileInput" type="file" accept=".pdf,.jpg,.jpeg,.png" multiple hidden />
               <div class="drop-zone" id="dropZone" tabindex="0">
@@ -88,11 +92,12 @@
 
             <section class="card analysis-card">
               <div class="card-heading">
-                <div><span class="eyebrow">ASSISTIVE ONLY</span><h2>Gemini document analysis</h2></div>
+                <div><span class="eyebrow">ASSISTIVE ONLY</span><h2>Packet review</h2></div>
                 <span class="confidence-pill" id="analysisConfidence">Not analyzed</span>
               </div>
-              <div class="review-warning"><strong>Human verification required.</strong> AI results are suggestions, not coverage, medical-necessity, fraud, payment, or claim decisions. Verify citations against the original document.</div>
-              <div id="analysisResults" class="analysis-results"><div class="empty-inline">Upload a PDF or image, then choose <b>Analyze</b> beside that file.</div></div>
+              <div class="review-warning"><strong>Human verification required.</strong> All policy terms and guideline checks are synthetic demo examples, not real coverage or clinical advice. AI results are suggestions only; verify citations against the original documents.</div>
+              <div id="packetReadiness" class="packet-readiness"></div>
+              <div id="analysisResults" class="analysis-results"><div class="empty-inline">Upload claim documents, then choose <b>Analyze packet</b>.</div></div>
             </section>
           </div>
 
@@ -113,6 +118,14 @@
                 <button class="decision-approve" data-decision="approve" type="button">Mark approved</button>
                 <button class="decision-query" data-decision="query" type="button">Raise query</button>
                 <button class="decision-reject" data-decision="reject" type="button">Mark rejected</button>
+              </div>
+            </section>
+            <section class="card">
+              <div class="card-heading"><div><span class="eyebrow">BONUS DEMO</span><h2>Status voice query</h2></div></div>
+              <p class="modal-note">Use voice recognition where supported, or type a status question.</p>
+              <div class="voice-row">
+                <button class="button button-outline" id="voiceQueryBtn" type="button">🎙 Speak</button>
+                <button class="button button-outline" id="textQueryBtn" type="button">⌨ Type</button>
               </div>
             </section>
             <section class="card audit-card">
