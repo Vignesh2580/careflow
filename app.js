@@ -273,7 +273,7 @@ function renderTimeline() {
   const events = auditByClaim[activeClaim.id] || [];
   const rows = [
     { action: `Current owner: ${activeClaim.owner}`, at: new Date().toISOString() },
-    ...events
+    ...events.slice(0, 5)
   ];
   $("#timeline").innerHTML = rows.map(event => `
     <div class="timeline-entry"><strong>${escapeHtml(event.action)}</strong><small>${escapeHtml(new Date(event.at).toLocaleString())}</small></div>

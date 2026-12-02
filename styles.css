@@ -152,3 +152,110 @@ button{cursor:pointer}
 @media(max-width:1100px){.workspace-grid{grid-template-columns:minmax(0,1fr) 270px}.app-shell{grid-template-columns:235px minmax(0,1fr);gap:14px}.document-row{grid-template-columns:35px minmax(80px,1fr) auto}.doc-actions{grid-column:2/-1;justify-content:flex-start}.document-row{row-gap:7px}}
 @media(max-width:760px){.app-shell{grid-template-columns:1fr;padding-top:14px}.claims-panel{position:static;max-height:none}.claim-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:180px}.sidebar-note{display:none}.workspace-grid{grid-template-columns:1fr}.side-column{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.audit-card{grid-column:1/-1}.detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.topbar{height:60px;padding:0 14px}.topbar-actions{gap:7px}.local-badge{display:none}.privacy-banner{display:block;padding:9px 14px;font-size:10px}.privacy-banner strong{display:block;margin-bottom:2px}.app-shell{padding:12px 10px}.claim-heading{display:block}.heading-buttons{margin-top:12px}.workspace-grid{gap:12px}.side-column{display:flex}.card{padding:14px}.detail-grid{gap:13px 9px}.document-toolbar{display:block}.document-toolbar .search-control{width:100%}.document-toolbar .muted{display:block;margin-top:7px}.document-row{grid-template-columns:32px minmax(80px,1fr)}.doc-actions{grid-column:2}.extraction-grid{grid-template-columns:1fr 1fr}.button{padding:0 9px}.claim-list{grid-template-columns:1fr 1fr}}
+
+/* Clearer spacing, stronger contrast, and a layout that collapses before columns get cramped. */
+:root{--ink:#172b24;--muted:#66756e;--line:#dfe8e2;--green:#176b54;--green-dark:#10523f;--bg:#f5f8f6}
+body{font-size:15px;line-height:1.55}
+.topbar{height:72px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #18372a0d}
+.privacy-banner{line-height:1.55}
+.app-shell{max-width:1680px;padding-top:26px;padding-bottom:36px;grid-template-columns:280px minmax(0,1fr);gap:24px}
+.claims-panel,.card{border-radius:14px;box-shadow:0 3px 14px #18372a08}
+.claims-panel{top:92px;max-height:calc(100vh - 108px);padding:19px 15px}
+.panel-heading h2,.card-heading h2{font-size:18px}
+.eyebrow{font-size:10px}
+.search-control{height:40px}
+.search-control input{font-size:13px}
+.claim-list{gap:8px}
+.claim-item{padding:13px 11px;border-color:#edf1ee}
+.claim-item strong,.claim-item span{font-size:13px}
+.claim-item small{font-size:11px}
+.sidebar-note{font-size:11px}
+.claim-heading{padding:7px 2px 22px;gap:24px}
+.title-line h1{font-size:28px}
+.claim-heading p{font-size:13px}
+.heading-buttons{gap:8px;flex-wrap:wrap}
+.status-pill{font-size:11px;padding:6px 11px}
+.button{min-height:40px;padding:0 14px;font-size:13px}
+.workspace-grid{grid-template-columns:minmax(0,1fr) minmax(280px,320px);gap:20px}
+.main-column,.side-column{gap:18px}
+.card{padding:22px}
+.card-heading{margin-bottom:18px}
+.detail-grid{gap:20px 16px}
+.detail-grid span,.handoff span{font-size:12px}
+.detail-grid strong,.handoff strong{font-size:13px}
+.drop-zone{min-height:96px;padding:16px 18px}
+.drop-zone strong{font-size:13px}
+.drop-zone p{font-size:11px}
+.document-toolbar{padding:16px 0 9px}
+.document-toolbar .search-control{width:min(250px,52%)}
+.small{font-size:11px}
+.document-row{grid-template-columns:38px minmax(0,1fr) auto;gap:12px;padding:14px 0}
+.doc-name strong{font-size:12px}
+.doc-name span{font-size:11px}
+.doc-actions{gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.small-button{min-height:32px;padding:0 9px;font-size:11px}
+.empty-inline{font-size:12px}
+.review-warning{font-size:12px;padding:12px 14px}
+.analysis-results{font-size:13px}
+.analysis-summary{font-size:13px}
+.analysis-section{padding:14px 0}
+.analysis-section h3{font-size:13px}
+.extraction-field{padding:10px}
+.extraction-field span{font-size:10px}
+.extraction-field strong{font-size:11px}
+.finding strong{font-size:12px}
+.finding p,.source-quote{font-size:11px}
+.finding-meta{font-size:10px}
+.handoff{gap:14px}
+.timeline{margin-top:18px;padding-top:15px}
+.timeline-entry strong{font-size:11px}
+.timeline-entry small{font-size:10px}
+.decision-card>p,.modal-note{font-size:11px}
+.decision-actions button{min-height:38px;font-size:11px}
+.audit-list{max-height:280px}
+.audit-entry strong{font-size:11px}
+.audit-entry time{font-size:10px}
+.icon-button{width:38px;height:38px}
+.new-claim-button{white-space:nowrap}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.drop-zone:focus-visible{outline:3px solid #78b49a;outline-offset:2px}
+
+@media(max-width:1240px){
+  .app-shell{grid-template-columns:250px minmax(0,1fr);gap:18px}
+  .workspace-grid{grid-template-columns:minmax(0,1fr)}
+  .side-column{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .audit-card{grid-column:1/-1}
+}
+@media(max-width:760px){
+  .topbar{position:static}
+  .app-shell{grid-template-columns:1fr;gap:16px;padding:16px}
+  .claims-panel{position:static;max-height:none}
+  .workspace-grid{grid-template-columns:1fr}
+  .side-column{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .app-shell{padding:12px}
+  .claim-heading{display:block}
+  .heading-buttons{margin-top:14px}
+  .side-column{display:flex}
+  .card{padding:17px}
+  .detail-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 11px}
+  .document-toolbar{display:grid;grid-template-columns:1fr;gap:8px}
+  .document-toolbar .search-control{width:100%}
+  .document-toolbar .muted{display:block}
+  .document-row{grid-template-columns:34px minmax(0,1fr);row-gap:8px}
+  .doc-actions{grid-column:2;justify-content:flex-start}
+  .drop-zone{flex-wrap:wrap}
+  .drop-zone .button{margin-left:auto}
+  .claim-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+  .topbar{padding:0 12px}
+  .topbar-actions .button{min-height:36px;font-size:11px}
+  .brand-mark{width:34px;height:34px}
+  .title-line{align-items:flex-start;flex-direction:column;gap:6px}
+  .heading-buttons .button{flex:1}
+  .documents-card .card-heading{align-items:flex-start;flex-direction:column}
+  .documents-card .heading-buttons{width:100%;margin-top:0}
+  .documents-card .heading-buttons .button{flex:1}
+  .claim-list{grid-template-columns:1fr;max-height:220px}
+}
